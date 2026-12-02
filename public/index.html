@@ -31,6 +31,7 @@
         .resource-accordion[open] > summary::after { transform:rotate(225deg); }
         .resource-accordion > .content-heading,.resource-accordion > .resource-list { margin:0 18px 16px; }
         .resource-accordion > .resource-list { padding-bottom:2px; }
+        .video-modal { width:min(900px,92vw); max-width:none; margin:auto; padding:0; border:0; border-radius:14px; background:#0f172a; color:#fff; box-shadow:0 24px 70px rgba(2,6,23,.45); }.video-modal::backdrop { background:rgba(15,23,42,.75); }.video-modal-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 18px; }.video-modal-header h3 { font-size:18px; }.video-modal-close { padding:6px 11px; border:1px solid #64748b; border-radius:7px; background:transparent; color:#fff; font-size:20px; cursor:pointer; }.video-frame { display:block; width:100%; aspect-ratio:16/9; border:0; background:#000; }
         .subtopics { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }.topic { padding:24px; border:1px solid var(--line); border-radius:14px; background:#f8fbff; }.topic h4 { margin:8px 0; font-size:19px; }.topic p { color:var(--slate); line-height:1.55; }.topic-label { color:#1d4ed8; font-size:13px; font-weight:bold; text-transform:uppercase; }.project { margin-top:26px; padding:28px; border-radius:16px; background:var(--navy); color:#fff; }.project h3 { margin-bottom:10px; font-size:23px; }.project p { max-width:800px; margin-bottom:18px; color:#cbd5e1; line-height:1.6; }.empty { padding:18px; border:1px dashed #cbd5e1; border-radius:10px; color:var(--slate); background:#fff; } footer { margin-top:25px; padding:30px; background:var(--navy); color:#94a3b8; text-align:center; } footer p + p { margin-top:5px; }
         @media (max-width:850px) { header { flex-wrap:wrap; padding:14px 7%; }.menu-toggle { display:block; } nav { display:none; width:100%; flex-direction:column; gap:4px; padding-top:12px; } nav.is-open { display:flex; } nav a { padding:11px; border-radius:8px; } nav a:hover { background:#1e293b; }.cards,.subtopics { grid-template-columns:1fr; }.module-header { align-items:flex-start; }.resource { align-items:flex-start; flex-direction:column; } .hero-inner { gap:24px; }.hero-cover { flex-basis:40%; width:40%; } h1 { font-size:34px; } }
         @media (max-width:560px) { .hero-inner { flex-direction:column-reverse; align-items:stretch; }.hero-cover { flex:none; width:100%; }.hero-content { max-width:none; } }
@@ -649,7 +650,24 @@
         <div class="section-title">
             <h2>Au-del&#224; du code</h2>
         </div>
+        <div class="resource-list">
+            <div class="resource">
+                <div class="resource-info">
+                    <div class="file-icon">VID</div>
+                    <div><strong>La procrastination</strong></div>
+                </div>
+                <button class="btn btn-primary" id="open-procrastination-video" type="button">Regarder la vid&#233;o</button>
+            </div>
+        </div>
     </section>
+
+    <dialog class="video-modal" id="procrastination-video-modal" aria-labelledby="procrastination-video-title">
+        <div class="video-modal-header">
+            <h3 id="procrastination-video-title">La procrastination</h3>
+            <button class="video-modal-close" id="close-procrastination-video" type="button" aria-label="Fermer la vid&#233;o">&times;</button>
+        </div>
+        <iframe class="video-frame" id="procrastination-video-frame" title="Vid&#233;o sur la procrastination" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </dialog>
 
     <section id="portfolio-en-ligne">
         <div class="section-title">
@@ -736,6 +754,22 @@
             }
         });
     });
+
+    const videoModal = document.querySelector('#procrastination-video-modal');
+    const videoFrame = document.querySelector('#procrastination-video-frame');
+    document.querySelector('#open-procrastination-video').addEventListener('click', () => {
+        videoFrame.src = 'https://www.youtube-nocookie.com/embed/GZpk7Vqv3jQ?start=10&autoplay=1';
+        videoModal.showModal();
+    });
+    const closeVideoModal = () => {
+        videoModal.close();
+        videoFrame.src = '';
+    };
+    document.querySelector('#close-procrastination-video').addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', event => {
+        if (event.target === videoModal) closeVideoModal();
+    });
+    videoModal.addEventListener('close', () => { videoFrame.src = ''; });
 </script>
 </body>
 </html>
