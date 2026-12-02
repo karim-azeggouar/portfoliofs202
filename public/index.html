@@ -658,15 +658,22 @@
                 </div>
                 <button class="btn btn-primary" id="open-procrastination-video" type="button">Regarder la vid&#233;o</button>
             </div>
+            <div class="resource">
+                <div class="resource-info">
+                    <div class="file-icon">VID</div>
+                    <div><strong>Dopamine Detox</strong></div>
+                </div>
+                <button class="btn btn-primary" id="open-dopamine-video" type="button">Regarder la vid&#233;o</button>
+            </div>
         </div>
     </section>
 
-    <dialog class="video-modal" id="procrastination-video-modal" aria-labelledby="procrastination-video-title">
+    <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
         <div class="video-modal-header">
-            <h3 id="procrastination-video-title">La procrastination</h3>
-            <button class="video-modal-close" id="close-procrastination-video" type="button" aria-label="Fermer la vid&#233;o">&times;</button>
+            <h3 id="video-modal-title"></h3>
+            <button class="video-modal-close" id="close-video-modal" type="button" aria-label="Fermer la vid&#233;o">&times;</button>
         </div>
-        <iframe class="video-frame" id="procrastination-video-frame" title="Vid&#233;o sur la procrastination" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe class="video-frame" id="video-modal-frame" title="Lecteur vid&#233;o YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </dialog>
 
     <section id="portfolio-en-ligne">
@@ -755,17 +762,21 @@
         });
     });
 
-    const videoModal = document.querySelector('#procrastination-video-modal');
-    const videoFrame = document.querySelector('#procrastination-video-frame');
-    document.querySelector('#open-procrastination-video').addEventListener('click', () => {
-        videoFrame.src = 'https://www.youtube-nocookie.com/embed/GZpk7Vqv3jQ?start=10&autoplay=1';
+    const videoModal = document.querySelector('#video-modal');
+    const videoFrame = document.querySelector('#video-modal-frame');
+    const videoModalTitle = document.querySelector('#video-modal-title');
+    const openVideo = (title, videoId, start = 0) => {
+        videoModalTitle.textContent = title;
+        videoFrame.src = `https://www.youtube-nocookie.com/embed/${videoId}?start=${start}&autoplay=1`;
         videoModal.showModal();
-    });
+    };
+    document.querySelector('#open-procrastination-video').addEventListener('click', () => openVideo('La procrastination', 'GZpk7Vqv3jQ', 10));
+    document.querySelector('#open-dopamine-video').addEventListener('click', () => openVideo('Dopamine Detox', 'JNbQg-xZCSE'));
     const closeVideoModal = () => {
         videoModal.close();
         videoFrame.src = '';
     };
-    document.querySelector('#close-procrastination-video').addEventListener('click', closeVideoModal);
+    document.querySelector('#close-video-modal').addEventListener('click', closeVideoModal);
     videoModal.addEventListener('click', event => {
         if (event.target === videoModal) closeVideoModal();
     });
