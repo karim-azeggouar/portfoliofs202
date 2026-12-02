@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="title desc">
+  <title id="title">La procrastination</title>
+  <desc id="desc">Un étudiant distrait par son téléphone tandis que son cahier reste ouvert.</desc>
+  <rect width="240" height="160" rx="18" fill="#eff6ff"/>
+  <circle cx="194" cy="37" r="19" fill="#fff" stroke="#93c5fd" stroke-width="3"/>
+  <path d="M194 25v13l8 5" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 121h192" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M63 120V78l28-17 28 17v42" fill="#fbbf24" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M74 88h34M74 97h25" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M144 119V78a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v41" fill="#1e293b"/>
+  <rect x="149" y="76" width="26" height="36" rx="3" fill="#bfdbfe"/>
+  <circle cx="162" cy="117" r="2" fill="#fff"/>
+  <path d="M116 66c0-14 11-25 25-25s25 11 25 25" fill="#f8c9a2"/>
+  <path d="M116 65c1-17 11-27 26-27 10 0 19 6 23 16-10-4-18-4-25 2-6 5-13 8-24 9" fill="#334155"/>
+  <circle cx="132" cy="62" r="2" fill="#1e293b"/>
+  <path d="M140 69q5 4 10 0" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+  <path d="M111 88q-12 1-17 13M163 87q7 5 14 3" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M97 100l-8 8" stroke="#f8c9a2" stroke-width="7" stroke-linecap="round"/>
+  <path d="M24 135h192" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M40 44l4-8m15 18 7-5m-23 15 8-1" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+</svg>
