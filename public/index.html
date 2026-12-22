@@ -827,10 +827,10 @@
             </div>
             <div class="resource">
                 <div class="resource-info">
-                    <div class="file-icon" aria-hidden="true">&#9824;</div>
+                    <img src="/images/sport.svg" alt="Illustration d'une personne qui court" width="72" height="54" style="flex:0 0 72px; object-fit:cover; border-radius:8px;">
                     <div><strong>Le sport : entra&#238;ner son corps pour lib&#233;rer son esprit</strong></div>
                 </div>
-                <a class="btn btn-primary" href="https://www.youtube.com/watch?v=K3XSJH975Zs" target="_blank" rel="noopener noreferrer">Voir la vid&#233;o</a>
+                <button class="btn btn-primary" id="open-sport-video" type="button">Regarder la vid&#233;o</button>
             </div>
         </div>
     </section>
@@ -940,6 +940,7 @@
     document.querySelector('#open-procrastination-video').addEventListener('click', () => openVideo('La procrastination', 'GZpk7Vqv3jQ', 10));
     document.querySelector('#open-dopamine-video').addEventListener('click', () => openVideo('Dopamine Detox', 'JNbQg-xZCSE'));
     document.querySelector('#open-metacognition-video').addEventListener('click', () => openVideo('M&#233;tacognition : apprendre &#224; apprendre &#8212; Les principes psychologiques pour apprendre plus vite et plus efficacement', 'WwFB4iodYHU'));
+    document.querySelector('#open-sport-video').addEventListener('click', () => openVideo('Le sport : entra&#238;ner son corps pour lib&#233;rer son esprit', 'K3XSJH975Zs'));
     const closeVideoModal = () => {
         videoModal.close();
         videoFrame.src = '';
