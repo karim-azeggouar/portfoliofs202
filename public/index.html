@@ -49,8 +49,7 @@
         <a href="#m03">M03 : Gestion des donn&#233;es</a>
         <a href="#m04">M04 : Front-end avec React</a>
         <a href="#au-dela-du-code">Au-del&#224; du code</a>
-        <a href="#portfolio-en-ligne">Portfolio en ligne</a>
-        <a href="#badge-portfolio">Badge portfolio</a>
+        <a href="#portfolio">Portfolio</a>
     </nav>
 </header>
 
@@ -882,11 +881,19 @@
         <iframe class="video-frame" id="video-modal-frame" title="Lecteur vid&#233;o YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </dialog>
 
-    <section id="portfolio-en-ligne">
-        <div class="section-title">
-            <h2>Cr&#233;er son portfolio en ligne</h2>
-            <p>Suivez le guide et r&#233;cup&#233;rez le fichier de configuration n&#233;cessaires pour publier votre portfolio sur Vercel.</p>
-        </div>
+    <details class="module" id="portfolio">
+        <summary class="module-header">
+            <div class="module-number">PF</div>
+            <div class="module-title">
+                <h3>Portfolio</h3>
+                <p>Publiez votre portfolio en ligne et cr&#233;ez votre badge personnalis&#233;.</p>
+            </div>
+        </summary>
+        <div class="module-content" id="portfolio-en-ligne">
+            <h4 class="content-heading">Pourquoi cr&#233;er un portfolio en ligne ?</h4>
+            <p class="portfolio-description">En tant que programmeur, votre portfolio vous permet de montrer concr&#232;tement ce que vous savez faire. Pr&#233;sentez vos projets, les technologies utilis&#233;es et votre r&#244;le dans chaque r&#233;alisation : les recruteurs et les clients peuvent ainsi &#233;valuer votre exp&#233;rience au-del&#224; de votre CV. Un portfolio bien organis&#233; met aussi en valeur votre progression, votre cr&#233;ativit&#233; et votre fa&#231;on de r&#233;soudre des probl&#232;mes. Gardez-le &#224; jour et ajoutez un lien vers celui-ci &#224; votre CV et &#224; votre profil professionnel.</p>
+            <h4 class="content-heading">Cr&#233;er son portfolio en ligne</h4>
+            <p class="portfolio-description">Suivez le guide et r&#233;cup&#233;rez le fichier de configuration n&#233;cessaires pour publier votre portfolio sur Vercel.</p>
         <div class="resource-list">
             <div class="resource">
                 <div class="resource-info">
@@ -921,13 +928,10 @@
                 <a href="/docs/vercel.json" class="btn btn-primary" download="vercel.json">T&#233;l&#233;charger vercel.json</a>
             </div>
         </div>
-    </section>
-
-    <section id="badge-portfolio">
-        <div class="section-title">
-            <h2>Cr&#233;er un badge portfolio</h2>
-            <p>Cr&#233;ez un badge personnalis&#233; pour votre portfolio avec l'application React.</p>
         </div>
+        <div class="module-content" id="badge-portfolio">
+            <h4 class="content-heading">Cr&#233;er un badge portfolio</h4>
+            <p class="portfolio-description">Cr&#233;ez un badge personnalis&#233; pour votre portfolio avec l'application React.</p>
         <div class="resource-list">
             <div class="resource">
                 <div class="resource-info">
@@ -940,7 +944,8 @@
                 <a href="https://badge-ashen-two.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Cr&#233;er un badge</a>
             </div>
         </div>
-    </section>
+        </div>
+    </details>
 </main>
 
 <footer>
