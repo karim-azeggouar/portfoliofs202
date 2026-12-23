@@ -17,6 +17,16 @@
         .container { width:86%; max-width:1200px; margin:auto; } section { padding:45px 0; }.section-title { margin-bottom:22px; }.section-title h2 { margin-bottom:8px; font-size:28px; }.section-title p,.module-title p,small { color:var(--slate); }
         .module { margin-bottom:32px; padding:30px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 5px 20px rgba(15,23,42,.07); scroll-margin-top:85px; }.module-header { display:flex; align-items:center; gap:20px; margin-bottom:28px; }.module > .module-header { margin-bottom:0; list-style:none; cursor:pointer; }.module > .module-header::-webkit-details-marker { display:none; }.module > .module-header::after { width:10px; height:10px; margin-left:auto; border-right:2px solid var(--slate); border-bottom:2px solid var(--slate); content:""; flex:0 0 10px; transform:rotate(45deg); transition:transform .2s ease; }.module[open] > .module-header { margin-bottom:28px; }.module[open] > .module-header::after { transform:rotate(225deg); }.module > .module-header:focus-visible { outline:3px solid var(--blue); outline-offset:5px; border-radius:4px; }.module-number { display:grid; flex:0 0 55px; width:55px; height:55px; place-items:center; border-radius:14px; background:var(--sky); color:#1d4ed8; font-size:17px; font-weight:700; }.module-title h3 { margin-bottom:5px; font-size:24px; }
         .module-content { padding-top:4px; }.content-heading { margin:26px 0 12px; font-size:19px; }.content-heading:first-child { margin-top:0; }
+        .private-portfolio { margin-top:30px; padding:22px; border:1px solid var(--line); border-radius:14px; background:#f8fbff; }
+        .private-portfolio h3 { margin-bottom:8px; }
+        .private-portfolio p { margin-bottom:14px; color:var(--slate); }
+        .private-login { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+        .private-login input { min-width:220px; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
+        .private-status { min-height:20px; margin:10px 0 0 !important; color:#b91c1c !important; }
+        .private-table-wrap { overflow-x:auto; margin-top:16px; }
+        .private-table { width:100%; border-collapse:collapse; background:#fff; }
+        .private-table th,.private-table td { padding:9px 10px; border:1px solid #cbd5e1; text-align:left; }
+        .private-table th { background:#eff6ff; }
         .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }.card { display:flex; flex-direction:column; padding:22px; border:1px solid var(--line); border-radius:14px; background:#fff; }.card:hover { transform:translateY(-3px); box-shadow:0 10px 25px rgba(15,23,42,.09); transition:.2s; }.card-icon { margin-bottom:12px; font-size:26px; }.card h4 { margin-bottom:9px; font-size:18px; }.card p { flex:1; margin-bottom:16px; color:var(--slate); font-size:14px; line-height:1.55; }
         .resource-list { display:flex; flex-direction:column; gap:10px; }.resource { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:13px 16px; border:1px solid var(--line); border-radius:10px; background:#fff; }.resource-info { display:flex; align-items:center; gap:13px; }.file-icon { display:grid; flex:0 0 40px; width:40px; height:40px; place-items:center; border-radius:8px; background:#fee2e2; color:#dc2626; font-size:11px; font-weight:bold; }.resource strong { display:block; margin-bottom:3px; }
         .btn { display:inline-block; padding:10px 14px; border-radius:8px; font-size:14px; font-weight:bold; text-decoration:none; white-space:nowrap; }.btn-primary { background:var(--blue); color:#fff; }.btn-primary:hover { background:#1d4ed8; }.btn-outline { border:1px solid #cbd5e1; color:#334155; }.btn-outline:hover { background:#f1f5f9; }
@@ -945,6 +955,18 @@
             </div>
         </div>
         </div>
+        <section class="private-portfolio" aria-labelledby="private-portfolio-title">
+            <h3 id="private-portfolio-title">Espace priv&#233; &#8212; Portfolios des stagiaires</h3>
+            <p>Connectez-vous pour consulter la liste des portfolios.</p>
+            <form class="private-login" id="private-portfolio-login">
+                <label for="private-portfolio-password">Mot de passe</label>
+                <input id="private-portfolio-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="btn btn-primary" type="submit">Se connecter</button>
+                <button class="btn btn-outline" id="private-portfolio-logout" type="button" hidden>Se d&#233;connecter</button>
+            </form>
+            <p class="private-status" id="private-portfolio-status" role="status" aria-live="polite"></p>
+            <div class="private-table-wrap" id="private-portfolio-results" hidden></div>
+        </section>
     </details>
 </main>
 
@@ -994,6 +1016,72 @@
         if (event.target === videoModal) closeVideoModal();
     });
     videoModal.addEventListener('close', () => { videoFrame.src = ''; });
+
+    const privateForm = document.querySelector('#private-portfolio-login');
+    const privatePassword = document.querySelector('#private-portfolio-password');
+    const privateStatus = document.querySelector('#private-portfolio-status');
+    const privateResults = document.querySelector('#private-portfolio-results');
+    const privateLogout = document.querySelector('#private-portfolio-logout');
+    const showPrivatePortfolios = portfolios => {
+        const table = document.createElement('table');
+        table.className = 'private-table';
+        table.innerHTML = '<thead><tr><th scope="col">Nom et pr&#233;nom</th><th scope="col">Portfolio</th></tr></thead>';
+        const body = document.createElement('tbody');
+        portfolios.forEach(item => {
+            const row = document.createElement('tr');
+            const name = document.createElement('td');
+            name.textContent = item.name;
+            const linkCell = document.createElement('td');
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.textContent = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            linkCell.append(link);
+            row.append(name, linkCell);
+            body.append(row);
+        });
+        table.append(body);
+        privateResults.replaceChildren(table);
+        privateResults.hidden = false;
+        privatePassword.hidden = true;
+        privateForm.querySelector('label').hidden = true;
+        privateForm.querySelector('[type="submit"]').hidden = true;
+        privateLogout.hidden = false;
+    };
+    const restorePrivateSession = async () => {
+        const response = await fetch('/api/private-portfolio', { credentials: 'same-origin' });
+        if (response.ok) showPrivatePortfolios((await response.json()).portfolios);
+    };
+    privateForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        privateStatus.textContent = '';
+        try {
+            const response = await fetch('/api/private-portfolio', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: privatePassword.value })
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Connexion impossible.');
+            privatePassword.value = '';
+            showPrivatePortfolios(data.portfolios);
+        } catch (error) {
+            privateStatus.textContent = error.message || 'Connexion impossible. Réessayez.';
+        }
+    });
+    privateLogout.addEventListener('click', async () => {
+        await fetch('/api/private-portfolio', { method: 'DELETE', credentials: 'same-origin' });
+        privateResults.hidden = true;
+        privateResults.replaceChildren();
+        privatePassword.hidden = false;
+        privateForm.querySelector('label').hidden = false;
+        privateForm.querySelector('[type="submit"]').hidden = false;
+        privateLogout.hidden = true;
+        privateStatus.textContent = 'Vous êtes déconnectée.';
+    });
+    restorePrivateSession().catch(() => {});
 </script>
 </body>
 </html>
