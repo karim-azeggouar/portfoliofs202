@@ -10,7 +10,7 @@ const PORTFOLIOS = [
     { name: 'chentouf iyad', url: 'https://tpfs202.vercel.app/' },
     { name: 'Hajar Dahbi', url: 'https://hajar-dahbi.vercel.app/' },
     { name: 'El Habibi Ali', url: 'https://ali-portfolio-web-2026-09.vercel.app/' },
-    { name: 'El hammioui Noora', url: 'https://noura-elhamiioui-portfolio.vercel.app/' },
+    { name: 'El hammioui Noora', url: 'https://noura-elhamioui-portfolio.vercel.app/' },
     { name: '*El handira Doha', url: 'https://dohaportfolio-three.vercel.app/' },
     { name: 'El Maimouni Bassma', url: 'https://portfolio-basma-202-h8o3.vercel.app/' },
     { name: '*El Harti oumaima', url: 'https://oumaima-elharti-portfolio-3nld.vercel.app/' },
