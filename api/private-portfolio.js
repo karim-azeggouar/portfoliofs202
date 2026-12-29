@@ -5,23 +5,23 @@ const SESSION_TTL_SECONDS = 60 * 60 * 8;
 const ADMIN_PASSWORD = 'fs202';
 const SESSION_SECRET = '7d25a9f5c30e4b71a8649c20f3d6a08c62b159e74a3f0d8b91c5e2a6f7b4d03c';
 const PORTFOLIOS = [
-    { name: '*Amrani Rania', url: 'https://rania-portfolio-lac.vercel.app/' },
+    { name: 'Amrani Rania', url: 'https://rania-portfolio-lac.vercel.app/' },
     { name: 'Aoulad haj yassmina', url: 'https://portfolio-yasmina-2-anner-15k2.vercel.app/' },
     { name: 'chentouf iyad', url: 'https://tpfs202.vercel.app/' },
     { name: 'Hajar Dahbi', url: 'https://hajar-dahbi.vercel.app/' },
     { name: 'El Habibi Ali', url: 'https://ali-portfolio-web-2026-09.vercel.app/' },
     { name: 'El hammioui Noora', url: 'https://noura-elhamioui-portfolio.vercel.app/' },
-    { name: '*El handira Doha', url: 'https://dohaportfolio-three.vercel.app/' },
+    { name: 'El handira Doha', url: 'https://dohaportfolio-three.vercel.app/' },
     { name: 'El Maimouni Bassma', url: 'https://portfolio-basma-202-h8o3.vercel.app/' },
-    { name: '*El Harti oumaima', url: 'https://oumaima-elharti-portfolio-3nld.vercel.app/' },
-    { name: '*El ouahabi Safae', url: 'https://safae-el-ouahabi-portfolio.vercel.app/' },
-    { name: '*Hamjan Hiba', url: 'https://hibahamjan-portfolio.vercel.app/' },
-    { name: '*Karmoun douae', url: 'https://karmoun-douae-portfolio.vercel.app/' },
+    { name: 'El Harti oumaima', url: 'https://oumaima-elharti-portfolio-3nld.vercel.app/' },
+    { name: 'El ouahabi Safae', url: 'https://safae-el-ouahabi-portfolio.vercel.app/' },
+    { name: 'Hamjan Hiba', url: 'https://hibahamjan-portfolio.vercel.app/' },
+    { name: 'Karmoun douae', url: 'https://karmoun-douae-portfolio.vercel.app/' },
     { name: 'Mkaddem Imane', url: 'https://imane-m-kadem-portfolio.vercel.app/' },
-    { name: '*Marmoud Houssam', url: 'https://houssam-marmoud-portfolio.vercel.app/' },
-    { name: '*Tahayekt maryam', url: 'https://mariam-tahayekt-portfolio.vercel.app/' },
+    { name: 'Marmoud Houssam', url: 'https://houssam-marmoud-portfolio.vercel.app/' },
+    { name: 'Tahayekt maryam', url: 'https://mariam-tahayekt-portfolio.vercel.app/' },
     { name: 'Tarchouli Mohamed', url: 'https://mohamed-tarchouli-portfolio-git-main-tarchouli-mohamed.vercel.app/' },
-    { name: '*Yekhlef Ilyass', url: 'https://portfolioilyass.vercel.app/' },
+    { name: 'Yekhlef Ilyass', url: 'https://portfolioilyass.vercel.app/' },
     { name: 'Zemran Abdellah', url: 'https://abdellah-zammrane-portfolio-nine.vercel.app/' }
 ];
 
